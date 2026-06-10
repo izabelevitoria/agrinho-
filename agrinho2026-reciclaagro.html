@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReciclaAgro — Agronegócio Sustentável | Agrinho 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & TOKENS ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:   #0a2e1a;
+      --green-mid:    #1a5c32;
+      --green-bright: #2d9e5f;
+      --green-lime:   #7ecf4b;
+      --earth:        #c47c3a;
+      --earth-light:  #f0c27f;
+      --cream:        #f7f2e8;
+      --white:        #ffffff;
+      --text-dark:    #0d1f12;
+      --text-body:    #2e4235;
+
+      --font-display: 'Playfair Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ──────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.5;
+    }
+
+    /* ── NAV ────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10, 46, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(126, 207, 75, 0.2);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--green-lime);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--earth-light); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(247,242,232,0.8);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--green-lime); }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--green-deep);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: -20%;
+      width: 70vw;
+      height: 140%;
+      background: radial-gradient(ellipse at center, rgba(45,158,95,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(126,207,75,0.12);
+      border: 1px solid rgba(126,207,75,0.4);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--green-lime);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--green-lime);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--cream);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--green-lime);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: rgba(247,242,232,0.65);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--green-lime);
+      color: var(--green-deep);
+    }
+
+    .btn-primary:hover {
+      background: #95d966;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(126,207,75,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(247,242,232,0.3);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green-lime);
+      color: var(--green-lime);
+    }
+
+    /* Hero illustration (SVG farmscape) */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 520px;
+      filter: drop-shadow(0 20px 60px rgba(0,0,0,0.5));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    /* ── SECTION BASE ───────────────────────────────── */
+    section {
+      padding: 6rem 4rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── PROBLEMA ───────────────────────────────────── */
+    .problema {
+      background: var(--green-deep);
+      color: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .problema .section-title { color: var(--cream); }
+
+    .problema p {
+      color: rgba(247,242,232,0.7);
+      line-height: 1.75;
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: rgba(126,207,75,0.08);
+      border: 1px solid rgba(126,207,75,0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(126,207,75,0.6);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--green-lime);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-desc {
+      font-size: 0.85rem;
+      color: rgba(247,242,232,0.6);
+      line-height: 1.4;
+    }
+
+    /* ── SOLUÇÃO (ReciclaAgro) ───────────────────────── */
+    .solucao {
+      background: var(--cream);
+    }
+
+    .solucao-intro {
+      max-width: 700px;
+      margin-bottom: 4rem;
+    }
+
+    .solucao-intro p {
+      color: var(--text-body);
+      font-size: 1.1rem;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(45,158,95,0.12);
+      transition: all 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-bright), var(--green-lime));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(10,46,26,0.12); }
+    .card:hover::before { transform: scaleX(1); }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(45,158,95,0.15), rgba(126,207,75,0.08));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      color: var(--green-deep);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-body);
+      font-weight: 300;
+    }
+
+    /* ── COMO FUNCIONA ──────────────────────────────── */
+    .como-funciona {
+      background: var(--green-deep);
+      color: var(--cream);
+    }
+
+    .como-funciona .section-title { color: var(--cream); }
+
+    .timeline {
+      position: relative;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(12.5% + 14px);
+      right: calc(12.5% + 14px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--green-bright), var(--green-lime), var(--earth-light), var(--earth));
+    }
+
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-bubble {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      border: 2px solid;
+      transition: transform 0.3s;
+    }
+
+    .step-bubble:hover { transform: scale(1.15); }
+
+    .step-bubble.s1 { background: rgba(45,158,95,0.2); border-color: var(--green-bright); color: var(--green-lime); }
+    .step-bubble.s2 { background: rgba(126,207,75,0.15); border-color: var(--green-lime); color: var(--green-lime); }
+    .step-bubble.s3 { background: rgba(240,194,127,0.15); border-color: var(--earth-light); color: var(--earth-light); }
+    .step-bubble.s4 { background: rgba(196,124,58,0.2); border-color: var(--earth); color: var(--earth-light); }
+
+    .timeline-step h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--cream);
+    }
+
+    .timeline-step p {
+      font-size: 0.83rem;
+      color: rgba(247,242,232,0.55);
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    /* ── IMPACTO (CALCULADORA) ──────────────────────── */
+    .impacto {
+      background: var(--cream);
+    }
+
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .calculator {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 32px rgba(10,46,26,0.08);
+      border: 1px solid rgba(45,158,95,0.12);
+    }
+
+    .calculator h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--green-deep);
+      margin-bottom: 0.4rem;
+    }
+
+    .calculator .sub { font-size: 0.85rem; color: var(--text-body); margin-bottom: 2rem; font-weight: 300; }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--green-bright);
+    }
+
+    .form-group .range-val {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-body);
+      margin-top: 0.3rem;
+    }
+
+    .calc-result {
+      background: var(--green-deep);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .result-item { text-align: center; }
+
+    .result-val {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--green-lime);
+    }
+
+    .result-label {
+      font-size: 0.75rem;
+      color: rgba(247,242,232,0.55);
+      margin-top: 0.2rem;
+      font-weight: 300;
+    }
+
+    .impacto-text p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-body);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .benefit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .benefit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.95rem;
+      color: var(--text-body);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .benefit-list li::before {
+      content: '✦';
+      color: var(--green-bright);
+      font-size: 0.7rem;
+      margin-top: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    /* ── QUIZ ────────────────────────────────────────── */
+    .quiz-section {
+      background: linear-gradient(135deg, var(--green-deep) 0%, #0d3d22 100%);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .quiz-section .section-title { color: var(--cream); }
+
+    .quiz-section > p {
+      max-width: 560px;
+      margin: 0 auto 3rem;
+      color: rgba(247,242,232,0.65);
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(126,207,75,0.2);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+
+    .quiz-question {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--cream);
+      margin-bottom: 2rem;
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-opt {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      color: rgba(247,242,232,0.8);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-align: left;
+      font-family: var(--font-body);
+      line-height: 1.4;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--green-lime);
+      background: rgba(126,207,75,0.1);
+      color: var(--cream);
+    }
+
+    .quiz-opt.correct { background: rgba(126,207,75,0.2); border-color: var(--green-lime); color: var(--cream); }
+    .quiz-opt.wrong { background: rgba(196,60,60,0.15); border-color: rgba(220,80,80,0.5); }
+
+    .quiz-feedback {
+      font-size: 0.9rem;
+      min-height: 2.5rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      text-align: left;
+      transition: all 0.3s;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .quiz-feedback.show-correct { background: rgba(126,207,75,0.12); color: var(--green-lime); }
+    .quiz-feedback.show-wrong { background: rgba(220,80,80,0.1); color: #ff9a9a; }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .quiz-progress {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgba(247,242,232,0.4);
+    }
+
+    .quiz-score {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2rem 0;
+    }
+
+    .score-num {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--green-lime);
+      line-height: 1;
+    }
+
+    .score-msg {
+      font-size: 1.1rem;
+      color: rgba(247,242,232,0.7);
+      font-weight: 300;
+    }
+
+    /* ── FUTURO / CTA FINAL ─────────────────────────── */
+    .futuro {
+      background: var(--green-mid);
+      color: var(--cream);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .futuro::before {
+      content: 'AGRO';
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 22vw;
+      font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+    }
+
+    .futuro .section-title { color: var(--cream); max-width: 700px; margin: 0 auto 1.5rem; }
+    .futuro > p { max-width: 540px; margin: 0 auto 3rem; color: rgba(247,242,232,0.65); font-size: 1.05rem; font-weight: 300; line-height: 1.7; }
+
+    .futuro-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.85rem;
+      color: rgba(247,242,232,0.8);
+      font-weight: 400;
+      transition: all 0.3s;
+    }
+
+    .tag:hover {
+      background: var(--green-lime);
+      color: var(--green-deep);
+      border-color: var(--green-lime);
+      font-weight: 600;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--green-deep);
+      padding: 2.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(126,207,75,0.1);
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(247,242,232,0.35);
+      font-weight: 300;
+    }
+
+    footer .agrinho-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--green-bright);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── SCROLL REVEAL ──────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.5rem; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 6rem 1.5rem 3rem;
+        text-align: center;
+      }
+      .hero-subtitle, .hero-badge { margin-inline: auto; }
+      .hero-cta { justify-content: center; }
+      .hero-visual { display: none; }
+
+      .problema { grid-template-columns: 1fr; gap: 2.5rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .timeline::before { display: none; }
+      .calc-wrap { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ─────────────────────────────── -->
+<nav>
+  <a href="#" class="nav-logo">Recicla<span>Agro</span></a>
+  <ul class="nav-links">
+    <li><a href="#problema">O Problema</a></li>
+    <li><a href="#solucao">Solução</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────── -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-badge">Agrinho 2026 · Categoria Programação</div>
+    <h1 class="hero-title">
+      Reciclar no <em>campo</em><br>é colher<br>o futuro.
+    </h1>
+    <p class="hero-subtitle">
+      Descubra como a reciclagem de resíduos agroindustriais transforma o agronegócio em um motor de <strong>sustentabilidade real</strong> — sem abrir mão da produtividade.
+    </p>
+    <div class="hero-cta">
+      <a href="#solucao" class="btn btn-primary">Explorar soluções ↓</a>
+      <a href="#quiz" class="btn btn-outline">Fazer o quiz</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <svg viewBox="0 0 480 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sky gradient -->
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+          <stop offset="0%" stop-color="#2d9e5f" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#0a2e1a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3d1f0a"/>
+          <stop offset="100%" stop-color="#1a0d04"/>
+        </linearGradient>
+        <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7ecf4b"/>
+          <stop offset="100%" stop-color="#2d9e5f"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Background glow -->
+      <ellipse cx="240" cy="180" rx="200" ry="160" fill="url(#glow)"/>
+
+      <!-- Ground / soil -->
+      <rect x="20" y="340" width="440" height="80" rx="8" fill="url(#soil)" opacity="0.9"/>
+
+      <!-- Soil texture lines -->
+      <path d="M40 355 Q120 350 200 356 Q280 362 360 355 Q420 350 450 357" stroke="#5a2e0a" stroke-width="1.5" opacity="0.5" fill="none"/>
+      <path d="M30 368 Q100 363 180 370 Q260 377 340 368 Q410 361 455 369" stroke="#5a2e0a" stroke-width="1" opacity="0.35" fill="none"/>
+
+      <!-- Big recycling tree -->
+      <!-- Trunk -->
+      <rect x="220" y="270" width="40" height="80" rx="8" fill="#7c4a1a"/>
+      <rect x="228" y="275" width="8" height="70" rx="4" fill="#9c5e22" opacity="0.5"/>
+
+      <!-- Canopy circles (layered) -->
+      <circle cx="240" cy="200" r="85" fill="#1a5c32" opacity="0.85"/>
+      <circle cx="200" cy="220" r="55" fill="#2d9e5f" opacity="0.8"/>
+      <circle cx="280" cy="215" r="60" fill="#2d9e5f" opacity="0.8"/>
+      <circle cx="240" cy="160" r="65" fill="url(#leafGrad)" opacity="0.9"/>
+      <circle cx="175" cy="185" r="40" fill="#7ecf4b" opacity="0.7"/>
+      <circle cx="305" cy="180" r="45" fill="#7ecf4b" opacity="0.7"/>
+      <circle cx="240" cy="130" r="45" fill="#95d966" opacity="0.85"/>
+
+      <!-- Recycle symbol on tree -->
+      <g transform="translate(215,165)" opacity="0.9">
+        <circle cx="25" cy="25" r="22" fill="rgba(10,46,26,0.5)"/>
+        <!-- Recycling arrows (simplified) -->
+        <path d="M25 8 L32 18 L28 18 L28 30 L22 30 L22 18 L18 18 Z" fill="#7ecf4b" transform="rotate(0,25,25)"/>
+        <path d="M25 8 L32 18 L28 18 L28 30 L22 30 L22 18 L18 18 Z" fill="#7ecf4b" transform="rotate(120,25,25)"/>
+        <path d="M25 8 L32 18 L28 18 L28 30 L22 30 L22 18 L18 18 Z" fill="#7ecf4b" transform="rotate(240,25,25)"/>
+      </g>
+
+      <!-- Left: tractor simplified -->
+      <g transform="translate(30, 285)">
+        <rect x="20" y="20" width="65" height="35" rx="6" fill="#c47c3a"/>
+        <rect x="5" y="28" width="25" height="27" rx="4" fill="#e09050"/>
+        <!-- Wheels -->
+        <circle cx="30" cy="57" r="14" fill="#2e2e2e"/>
+        <circle cx="30" cy="57" r="8" fill="#444"/>
+        <circle cx="72" cy="57" r="10" fill="#2e2e2e"/>
+        <circle cx="72" cy="57" r="6" fill="#444"/>
+        <!-- Exhaust smoke -->
+        <circle cx="60" cy="15" r="5" fill="rgba(200,200,200,0.4)"/>
+        <circle cx="64" cy="7" r="7" fill="rgba(200,200,200,0.3)"/>
+        <circle cx="58" cy="1" r="4" fill="rgba(200,200,200,0.2)"/>
+      </g>
+
+      <!-- Right: bin / compost -->
+      <g transform="translate(355, 295)">
+        <rect x="5" y="15" width="60" height="50" rx="6" fill="#1a5c32"/>
+        <rect x="5" y="15" width="60" height="12" rx="4" fill="#2d9e5f"/>
+        <!-- Bin lid -->
+        <rect x="0" y="10" width="70" height="10" rx="5" fill="#7ecf4b"/>
+        <!-- Recycling label -->
+        <circle cx="35" cy="42" r="14" fill="rgba(0,0,0,0.2)"/>
+        <text x="35" y="47" text-anchor="middle" font-size="14" fill="#7ecf4b">♻</text>
+        <!-- Leaves coming out -->
+        <ellipse cx="20" cy="12" rx="8" ry="5" fill="#7ecf4b" transform="rotate(-30,20,12)"/>
+        <ellipse cx="35" cy="6" rx="10" ry="6" fill="#95d966" transform="rotate(10,35,6)"/>
+        <ellipse cx="52" cy="10" rx="7" ry="4" fill="#7ecf4b" transform="rotate(25,52,10)"/>
+      </g>
+
+      <!-- Crops / plants in ground -->
+      <g>
+        <!-- Plant 1 -->
+        <line x1="100" y1="340" x2="100" y2="305" stroke="#2d9e5f" stroke-width="3"/>
+        <ellipse cx="90" cy="315" rx="12" ry="7" fill="#7ecf4b" transform="rotate(-30,90,315)"/>
+        <ellipse cx="112" cy="312" rx="11" ry="6" fill="#95d966" transform="rotate(20,112,312)"/>
+        <circle cx="100" cy="302" r="7" fill="#7ecf4b"/>
+
+        <!-- Plant 2 -->
+        <line x1="165" y1="340" x2="165" y2="308" stroke="#2d9e5f" stroke-width="3"/>
+        <ellipse cx="153" cy="320" rx="13" ry="7" fill="#7ecf4b" transform="rotate(-25,153,320)"/>
+        <ellipse cx="177" cy="318" rx="12" ry="6" fill="#95d966" transform="rotate(15,177,318)"/>
+        <circle cx="165" cy="304" r="8" fill="#7ecf4b"/>
+
+        <!-- Plant 3 -->
+        <line x1="318" y1="340" x2="318" y2="306" stroke="#2d9e5f" stroke-width="3"/>
+        <ellipse cx="305" cy="318" rx="13" ry="7" fill="#7ecf4b" transform="rotate(-20,305,318)"/>
+        <ellipse cx="330" cy="316" rx="11" ry="6" fill="#95d966" transform="rotate(20,330,316)"/>
+        <circle cx="318" cy="303" r="7" fill="#7ecf4b"/>
+
+        <!-- Plant 4 -->
+        <line x1="390" y1="340" x2="390" y2="310" stroke="#2d9e5f" stroke-width="3"/>
+        <ellipse cx="378" cy="322" rx="12" ry="6" fill="#7ecf4b" transform="rotate(-25,378,322)"/>
+        <ellipse cx="402" cy="319" rx="10" ry="5" fill="#95d966" transform="rotate(15,402,319)"/>
+        <circle cx="390" cy="307" r="7" fill="#7ecf4b"/>
+      </g>
+
+      <!-- Sun -->
+      <circle cx="400" cy="60" r="32" fill="#f0c27f" opacity="0.9"/>
+      <circle cx="400" cy="60" r="22" fill="#f5d598"/>
+      <!-- Sun rays -->
+      <g stroke="#f0c27f" stroke-width="2.5" opacity="0.6">
+        <line x1="400" y1="20" x2="400" y2="10"/>
+        <line x1="400" y1="100" x2="400" y2="110"/>
+        <line x1="360" y1="60" x2="350" y2="60"/>
+        <line x1="440" y1="60" x2="450" y2="60"/>
+        <line x1="372" y1="32" x2="365" y2="25"/>
+        <line x1="428" y1="88" x2="435" y2="95"/>
+        <line x1="372" y1="88" x2="365" y2="95"/>
+        <line x1="428" y1="32" x2="435" y2="25"/>
+      </g>
+
+      <!-- Floating particles -->
+      <circle cx="60" cy="120" r="3" fill="#7ecf4b" opacity="0.5">
+        <animate attributeName="cy" values="120;108;120" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="420" cy="145" r="4" fill="#2d9e5f" opacity="0.4">
+        <animate attributeName="cy" values="145;130;145" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="340" cy="240" r="2.5" fill="#f0c27f" opacity="0.5">
+        <animate attributeName="cy" values="240;228;240" dur="3.5s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+</section>
+
+<!-- ── O PROBLEMA ─────────────────────────────── -->
+<section class="problema" id="problema">
+  <div class="reveal">
+    <div class="section-label">O Desafio</div>
+    <h2 class="section-title">O agro produz muito.<br>E também descarta muito.</h2>
+    <p>
+      O Brasil é uma das maiores potências agrícolas do mundo, mas essa grandiosidade tem um custo ambiental alto. Toneladas de resíduos — embalagens de agroquímicos, bagaço de cana, palha de cereais, resíduos de fruticultura — são geradas a cada safra e muitas vezes descartadas de forma inadequada, contaminando solos e cursos d'água.
+      <br><br>
+      A <strong>ReciclaAgro</strong> propõe um novo olhar: transformar esses resíduos em recursos, fechando o ciclo produtivo e tornando o agronegócio verdadeiramente sustentável.
+    </p>
+  </div>
+  <div class="stats-grid reveal">
+    <div class="stat-card">
+      <div class="stat-number">1B+</div>
+      <div class="stat-desc">embalagens de agroquímicos descartadas por ano no Brasil</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">180M</div>
+      <div class="stat-desc">toneladas de resíduos agroindustriais geradas anualmente</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">40%</div>
+      <div class="stat-desc">da produção agrícola brasileira poderia ter resíduos reaproveitados</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">R$12B</div>
+      <div class="stat-desc">potencial econômico da bioeconomia com resíduos agrícolas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── A SOLUÇÃO ──────────────────────────────── -->
+<section class="solucao" id="solucao">
+  <div class="solucao-intro reveal">
+    <div class="section-label">ReciclaAgro — A Solução</div>
+    <h2 class="section-title">Da sobra ao recurso:<br>a reciclagem como estratégia.</h2>
+    <p>
+      A ReciclaAgro conecta produtores rurais a tecnologias e práticas de reaproveitamento de resíduos, criando um ciclo virtuoso que reduz custos, aumenta a produtividade e preserva o meio ambiente. Conheça os pilares da nossa proposta:
+    </p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card reveal">
+      <div class="card-icon">🌱</div>
+      <h3>Compostagem Industrial</h3>
+      <p>Resíduos orgânicos como cascas, palhas e bagaços são transformados em adubo orgânico de alta qualidade, reduzindo a dependência de fertilizantes sintéticos e o custo de produção em até 30%.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">⚡</div>
+      <h3>Biogás a partir do Campo</h3>
+      <p>Dejetos animais e resíduos de lavoura alimentam biodigestores que geram energia elétrica e biofertilizante líquido — uma revolução energética dentro da própria fazenda.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🏭</div>
+      <h3>Logística Reversa</h3>
+      <p>Sistema organizado de coleta e destinação de embalagens de agroquímicos, conforme a Lei 9.974/2000, protegendo o solo, a água e a saúde dos trabalhadores rurais.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">💧</div>
+      <h3>Reúso de Água</h3>
+      <p>Estações de tratamento de efluentes agroindustriais que purificam e reutilizam a água no processo produtivo, reduzindo o consumo hídrico em até 60%.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🔬</div>
+      <h3>Bioplásticos do Agro</h3>
+      <p>Pesquisa e aplicação de bioplásticos derivados de amido de mandioca, bagaço de cana e celulose de palha, substituindo plásticos convencionais nas embalagens do agronegócio.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">📊</div>
+      <h3>Rastreabilidade Digital</h3>
+      <p>Plataforma digital para monitorar o fluxo de resíduos em toda a cadeia produtiva, gerando relatórios de sustentabilidade e certificações ambientais para o produtor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMO FUNCIONA ───────────────────────────── -->
+<section class="como-funciona" id="como-funciona">
+  <div class="reveal" style="text-align:center; margin-bottom: 1rem;">
+    <div class="section-label">O Processo</div>
+    <h2 class="section-title">Como a ReciclaAgro funciona</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-step reveal">
+      <div class="step-bubble s1">01</div>
+      <h4>Identificação</h4>
+      <p>Mapeamos os tipos e volumes de resíduos gerados na propriedade rural ao longo do ciclo produtivo.</p>
+    </div>
+    <div class="timeline-step reveal">
+      <div class="step-bubble s2">02</div>
+      <h4>Separação</h4>
+      <p>Treinamento de equipes para coleta seletiva e segregação correta de cada tipo de resíduo na fonte.</p>
+    </div>
+    <div class="timeline-step reveal">
+      <div class="step-bubble s3">03</div>
+      <h4>Transformação</h4>
+      <p>Aplicação de tecnologias como compostagem, biodigestão e reciclagem para valorizar os resíduos.</p>
+    </div>
+    <div class="timeline-step reveal">
+      <div class="step-bubble s4">04</div>
+      <h4>Retorno</h4>
+      <p>Os produtos gerados (adubo, energia, bioplástico) retornam ao ciclo produtivo, reduzindo custos e impactos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACTO ────────────────────────────────── -->
+<section class="impacto" id="impacto">
+  <div class="section-label reveal">Calcule o Impacto</div>
+  <h2 class="section-title reveal">Quanto você pode<br>economizar e preservar?</h2>
+
+  <div class="calc-wrap">
+    <div class="calculator reveal">
+      <h3>Calculadora ReciclaAgro</h3>
+      <p class="sub">Ajuste os dados da sua propriedade e veja o potencial de ganho:</p>
+
+      <div class="form-group">
+        <label>Área plantada (hectares): <strong id="areaVal">50</strong> ha</label>
+        <input type="range" id="area" min="5" max="500" value="50" step="5" oninput="calcular()">
+        <div class="range-val"><span>5 ha</span><span>500 ha</span></div>
+      </div>
+
+      <div class="form-group">
+        <label>Cabeças de gado: <strong id="gadoVal">30</strong></label>
+        <input type="range" id="gado" min="0" max="500" value="30" step="10" oninput="calcular()">
+        <div class="range-val"><span>0</span><span>500</span></div>
+      </div>
+
+      <div class="form-group">
+        <label>Práticas já adotadas: <strong id="praticasVal">2</strong></label>
+        <input type="range" id="praticas" min="0" max="6" value="2" step="1" oninput="calcular()">
+        <div class="range-val"><span>Nenhuma</span><span>Todas (6)</span></div>
+      </div>
+
+      <div class="calc-result" id="resultado">
+        <div class="result-item">
+          <div class="result-val" id="res-adubo">2.5t</div>
+          <div class="result-label">Adubo orgânico/ano</div>
+        </div>
+        <div class="result-item">
+          <div class="result-val" id="res-energia">180kWh</div>
+          <div class="result-label">Energia gerada/mês</div>
+        </div>
+        <div class="result-item">
+          <div class="result-val" id="res-co2">3.2t</div>
+          <div class="result-label">CO₂ evitado/ano</div>
+        </div>
+        <div class="result-item">
+          <div class="result-val" id="res-economia">R$8k</div>
+          <div class="result-label">Economia estimada/ano</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="impacto-text reveal">
+      <p>
+        A adoção de práticas de reciclagem e economia circular no campo não é apenas uma questão ambiental — é um negócio inteligente. Produtores que implementam sistemas integrados de gestão de resíduos relatam redução de custos de até 35% em insumos e aumento de 20% na qualidade do solo ao longo de 3 anos.
+      </p>
+      <p>
+        O tema do Agrinho 2026, <em>"Agro forte, futuro sustentável"</em>, resume exatamente isso: produção e preservação não são opostos. Com as ferramentas certas, um agronegócio mais verde é também um agronegócio mais lucrativo.
+      </p>
+      <ul class="benefit-list">
+        <li>Redução de até 30% no uso de fertilizantes químicos com compostagem</li>
+        <li>Geração de energia limpa a custo zero com biodigestores</li>
+        <li>Conformidade com legislação ambiental e acesso a mercados internacionais</li>
+        <li>Melhoria da saúde do solo e da biodiversidade local</li>
+        <li>Certificações ambientais que valorizam o produto final</li>
+        <li>Criação de renda extra com venda de biogás e biofertilizante</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIZ ───────────────────────────────────── -->
+<section class="quiz-section" id="quiz">
+  <div class="section-label reveal">Teste seus conhecimentos</div>
+  <h2 class="section-title reveal">Quanto você sabe sobre<br>reciclagem no agro?</h2>
+  <p class="reveal">Responda 5 perguntas rápidas e descubra se você está pronto para fazer parte da revolução sustentável do campo.</p>
+
+  <div class="quiz-box reveal">
+    <div id="quiz-container">
+      <div class="quiz-question" id="q-text"></div>
+      <div class="quiz-options" id="q-opts"></div>
+      <div class="quiz-feedback" id="q-feedback"></div>
+      <div class="quiz-nav">
+        <span class="quiz-progress" id="q-progress">Pergunta 1 de 5</span>
+        <button class="btn btn-primary" id="q-next" onclick="nextQuestion()" style="display:none;">Próxima →</button>
+      </div>
+    </div>
+    <div class="quiz-score" id="quiz-score">
+      <div class="score-num" id="score-num">0/5</div>
+      <div class="score-msg" id="score-msg"></div>
+      <button class="btn btn-primary" onclick="restartQuiz()" style="margin-top:1rem;">Tentar novamente ↺</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FUTURO ─────────────────────────────────── -->
+<section class="futuro" id="futuro">
+  <div class="section-label reveal">Agir é urgente</div>
+  <h2 class="section-title reveal">O futuro sustentável começa<br>nas escolhas de hoje.</h2>
+  <p class="reveal">
+    Cada embalagem corretamente descartada, cada resíduo transformado em recurso, cada produtor consciente é um passo em direção a um agronegócio que alimenta o país sem devorar o planeta.
+  </p>
+  <div class="futuro-grid reveal">
+    <span class="tag">♻ Compostagem</span>
+    <span class="tag">🌿 Biogás</span>
+    <span class="tag">💧 Reúso hídrico</span>
+    <span class="tag">🏭 Logística reversa</span>
+    <span class="tag">🔋 Energia renovável</span>
+    <span class="tag">📊 Certificação ambiental</span>
+    <span class="tag">🌾 Solo saudável</span>
+    <span class="tag">🐄 Bem-estar animal</span>
+  </div>
+  <a href="#solucao" class="btn btn-primary reveal" style="display:inline-flex; margin-top:1rem;">Conhecer as soluções ↑</a>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <p>© 2026 ReciclaAgro · Projeto desenvolvido para o Concurso Agrinho 2026 — Categoria Programação · Subcategoria 3 (HTML, CSS &amp; JavaScript)</p>
+  <div class="agrinho-badge">Agrinho 2026 · "Agro forte, futuro sustentável"</div>
+</footer>
+
+<!-- ── SCRIPTS ────────────────────────────────── -->
+<script>
+  /* ── SCROLL REVEAL ──────────────────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = `${i * 0.06}s`;
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── CALCULADORA ────────────────────────────── */
+  function calcular() {
+    const area = +document.getElementById('area').value;
+    const gado = +document.getElementById('gado').value;
+    const praticas = +document.getElementById('praticas').value;
+
+    document.getElementById('areaVal').textContent = area;
+    document.getElementById('gadoVal').textContent = gado;
+    document.getElementById('praticasVal').textContent = praticas;
+
+    const mult = 1 + praticas * 0.15;
+    const adubo = ((area * 0.05) + (gado * 0.02)).toFixed(1);
+    const energia = Math.round((gado * 4 + area * 0.5) * mult);
+    const co2 = ((area * 0.065 + gado * 0.04) * mult).toFixed(1);
+    const economia = Math.round((area * 120 + gado * 80) * mult);
+
+    document.getElementById('res-adubo').textContent = adubo + 't';
+    document.getElementById('res-energia').textContent = energia + 'kWh';
+    document.getElementById('res-co2').textContent = co2 + 't';
+    document.getElementById('res-economia').textContent = 'R$' + (economia >= 1000 ? (economia/1000).toFixed(0) + 'k' : economia);
+  }
+
+  /* ── QUIZ ────────────────────────────────────── */
+  const questions = [
+    {
+      q: "Qual lei federal brasileira regulamenta a destinação correta de embalagens de agroquímicos?",
+      opts: ["Lei 6.938/1981", "Lei 9.974/2000", "Lei 12.305/2010", "Lei 11.284/2006"],
+      answer: 1,
+      exp: "A Lei 9.974/2000 estabelece obrigações para fabricantes, distribuidores e agricultores sobre o destino de embalagens vazias de agrotóxicos."
+    },
+    {
+      q: "O que é um biodigestor no contexto do agronegócio?",
+      opts: [
+        "Um equipamento para processar grãos mais rápido",
+        "Um sistema que transforma resíduos orgânicos em biogás e biofertilizante",
+        "Um tipo de adubo químico de alta concentração",
+        "Uma máquina de irrigação automatizada"
+      ],
+      answer: 1,
+      exp: "Biodigestores usam microorganismos para decompor matéria orgânica sem oxigênio, gerando biogás (usado como energia) e biofertilizante líquido."
+    },
+    {
+      q: "O que é economia circular aplicada ao agronegócio?",
+      opts: [
+        "Vender produtos agrícolas em mercados locais",
+        "Modelo que elimina resíduos reutilizando recursos em ciclos contínuos",
+        "Produção orgânica sem uso de máquinas",
+        "Rotação de culturas em ciclos de 4 anos"
+      ],
+      answer: 1,
+      exp: "Economia circular propõe que os resíduos de um processo se tornem insumos de outro, fechando o ciclo produtivo e reduzindo a geração de lixo."
+    },
+    {
+      q: "Qual resíduo do setor sucroalcooleiro é amplamente usado para geração de energia elétrica?",
+      opts: ["Palha do milho", "Bagaço da cana-de-açúcar", "Casca do arroz", "Semente do girassol"],
+      answer: 1,
+      exp: "O bagaço da cana-de-açúcar, subproduto da produção de açúcar e etanol, é queimado em caldeiras para gerar vapor e energia elétrica nas usinas — tornando-as praticamente autossuficientes."
+    },
+    {
+      q: "Qual é o principal benefício ambiental da compostagem de resíduos agrícolas?",
+      opts: [
+        "Aumenta a velocidade do crescimento das plantas",
+        "Elimina a necessidade de irrigação",
+        "Reduz o uso de fertilizantes químicos e melhora a saúde do solo",
+        "Impede a proliferação de insetos na lavoura"
+      ],
+      answer: 2,
+      exp: "A compostagem transforma resíduos orgânicos em húmus, que enriquece o solo naturalmente, reduzindo a dependência de adubos químicos e aumentando a biodiversidade microbiana."
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+
+  function renderQuestion() {
+    const q = questions[current];
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('q-progress').textContent = `Pergunta ${current + 1} de ${questions.length}`;
+    document.getElementById('q-feedback').textContent = '';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('q-next').style.display = 'none';
+    answered = false;
+
+    const opts = document.getElementById('q-opts');
+    opts.innerHTML = '';
+    q.opts.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.onclick = () => selectAnswer(i);
+      opts.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[current];
+    const btns = document.querySelectorAll('.quiz-opt');
+    btns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('q-feedback');
+
+    if (idx === q.answer) {
+      score++;
+      btns[idx].classList.add('correct');
+      fb.textContent = '✅ Correto! ' + q.exp;
+      fb.className = 'quiz-feedback show-correct';
+    } else {
+      btns[idx].classList.add('wrong');
+      btns[q.answer].classList.add('correct');
+      fb.textContent = '❌ Errado. ' + q.exp;
+      fb.className = 'quiz-feedback show-wrong';
+    }
+
+    if (current < questions.length - 1) {
+      document.getElementById('q-next').style.display = 'flex';
+    } else {
+      setTimeout(showScore, 1400);
+    }
+  }
+
+  function nextQuestion() {
+    current++;
+    renderQuestion();
+  }
+
+  function showScore() {
+    document.getElementById('quiz-container').style.display = 'none';
+    const scoreEl = document.getElementById('quiz-score');
+    scoreEl.style.display = 'flex';
+    document.getElementById('score-num').textContent = `${score}/${questions.length}`;
+    const msgs = [
+      "Continue estudando! O planeta precisa de você bem informado. 🌱",
+      "Bom começo! Há muito mais para descobrir sobre o agro sustentável. 🌿",
+      "Muito bem! Você já tem uma boa base sobre reciclagem no campo. ♻",
+      "Excelente! Você está pronto para transformar o agronegócio. 🚀",
+      "Perfeito! Você é um verdadeiro embaixador do Agro Sustentável! 🏆"
+    ];
+    const idx = Math.min(score, 4);
+    document.getElementById('score-msg').textContent = msgs[idx];
+  }
+
+  function restartQuiz() {
+    current = 0; score = 0;
+    document.getElementById('quiz-score').style.display = 'none';
+    document.getElementById('quiz-container').style.display = 'block';
+    renderQuestion();
+  }
+
+  renderQuestion();
+</script>
+</body>
+</html>
